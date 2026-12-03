@@ -11,6 +11,10 @@ def load(fname):
     with open(fname, 'r') as f:
         x=int(f.readline())
         y=int(f.readline())
+        maze=[]
+        for row in f.readlines():
+            maze.append(row.split())
+        return x,y,maze
 def print_maze(maze):
     for row in maze:
         print(row)
@@ -53,6 +57,9 @@ while True:
         maze[mouse_y][mouse_x] = 'v'
         file_name = input('save name')+'.txt'
         save(maze, mouse_x, mouse_y, file_name)
+    if c == 'load':
+        file_name=input('load name')+'.txt'
+        mouse_x, mouse_y, maze = load(file_name)
     if maze[mouse_y][mouse_x] == 'win':
         print('win')
         break
