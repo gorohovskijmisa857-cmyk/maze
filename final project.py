@@ -1,0 +1,60 @@
+def save(maze, x, y,filename):
+    with open(filename, 'w') as f:
+        f.write(str(x))
+        f.write('\n')
+        f.write(str(y))
+        f.write('\n')
+        for row in maze:
+            f.write(' '.join(row))
+            f.write('\n')
+def load(fname):
+    with open(fname, 'r') as f:
+        x=int(f.readline())
+        y=int(f.readline())
+def print_maze(maze):
+    for row in maze:
+        print(row)
+maze = [
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+    ['.']*10,
+]
+mouse_x=0
+mouse_y=0
+maze[0][0] = 'v'
+maze[1][1] = '*'
+maze[0][1] = '*'
+maze[0][2] = '*'
+for i in range(1,9):
+    maze[i][i] = '*'
+maze[3][5] = 'win'
+
+print_maze(maze)
+while True:
+    maze[mouse_y][mouse_x] = '.'
+    c = input('Where do we go?')
+    print(c)
+    if c == 's' and maze[(mouse_y+1)%10][mouse_x] !='*':
+        mouse_y=(mouse_y+1)%10
+    if c == 'a'and maze[mouse_y][(mouse_x-1)%10] !='*':
+        mouse_x= (mouse_x - 1)%10
+    if c == 'd'and maze[mouse_y][(mouse_x+1)%10] !='*':
+        mouse_x=(mouse_x + 1)%10
+    if c == 'w'and maze[(mouse_y-1)%10][mouse_x] !='*':
+        mouse_y=(mouse_y - 1)%10
+    if c == 'save':
+        maze[mouse_y][mouse_x] = 'v'
+        file_name = input('save name')+'.txt'
+        save(maze, mouse_x, mouse_y, file_name)
+    if maze[mouse_y][mouse_x] == 'win':
+        print('win')
+        break
+    maze[mouse_y][mouse_x] = 'v'
+    print_maze(maze)
