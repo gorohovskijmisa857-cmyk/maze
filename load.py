@@ -1,3 +1,5 @@
+# contains loading logic
+
 def load(fname):
     # load saved file
     with open(fname, 'r') as f:
