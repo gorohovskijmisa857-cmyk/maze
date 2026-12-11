@@ -1,3 +1,5 @@
+# contains saving logic
+
 def save(maze, x, y,filename):
     # function of save.
     # save our current location
