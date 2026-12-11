@@ -91,13 +91,13 @@ class MazeGame:
         left=0
         right=0
         for move in moves:
-            if move == 'w':
+            if move == 'w':# count number of moves up
                 up+=1
-            if move == 'a':
+            if move == 'a':# count number of moves left
                 left+=1
-            if move == 'd':
+            if move == 'd':# count number of moves right
                 right+=1
-            if move == 's':
+            if move == 's':# count number of moves down
                 down+=1
         print(f'you took {up} moves up')
         print(f'you took {down} moves down')
