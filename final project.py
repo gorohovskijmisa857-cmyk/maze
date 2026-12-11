@@ -19,83 +19,90 @@ def load(fname):
         for row in f.readlines(): # read maze
             maze.append(row.split())
         return x,y,maze
-def print_maze(maze):
-    for row in maze:
-        print(row)
-# create maze
-maze = [
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-    ['.']*10,
-]
-mouse_x=0
-mouse_y=0
-maze[0][0] = 'v'# player
-maze[1][1] = '*' # walls for maze
-maze[0][1] = '*'
-maze[0][2] = '*'
-for i in range(1,9):
-    maze[i][i] = '*'
-maze[3][5] = 'win'
 
-print_maze(maze)
+class MazeGame:
+    def __init__(self):
+        # create maze
+        self.maze = [
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+            ['.']*10,
+        ]
+        self.mouse_x=0
+        self.mouse_y=0
+        self.maze[0][0] = 'v'# player
+        self.maze[1][1] = '*' # walls for maze
+        self.maze[0][1] = '*'
+        self.maze[0][2] = '*'
+        for i in range(1,9):
+            self.maze[i][i] = '*'
+        self.maze[3][5] = 'win'
 
-numbers_of_moves =0
-moves = []
-while True:
-    maze[mouse_y][mouse_x] = '.' # clear player position
-    c = input('Where do we go?')  # read a command from keyboard
-    print(c)
-    # goes down
-    if c == 's' and maze[(mouse_y+1)%10][mouse_x] !='*':
+        self.print_maze(self.maze)
 
-        mouse_y=(mouse_y+1)%10
-        numbers_of_moves = numbers_of_moves+1
-        moves.append(c)
-    # goes left
-    if c == 'a'and maze[mouse_y][(mouse_x-1)%10] !='*':
-        mouse_x= (mouse_x - 1)%10
-        numbers_of_moves = numbers_of_moves + 1
-        moves.append(c)
-    # goes right
-    if c == 'd'and maze[mouse_y][(mouse_x+1)%10] !='*':
-        mouse_x=(mouse_x + 1)%10
-        numbers_of_moves = numbers_of_moves + 1
-        moves.append(c)
-    # goes up
-    if c == 'w'and maze[(mouse_y-1)%10][mouse_x] !='*':
-        mouse_y=(mouse_y - 1)%10
-        numbers_of_moves = numbers_of_moves + 1
-        moves.append(c)
+    def start(self):
+        numbers_of_moves =0
+        moves = []
+        while True:
+            self.maze[self.mouse_y][self.mouse_x] = '.' # clear player position
+            c = input('Where do we go?')  # read a command from keyboard
+            print(c)
+            # goes down
+            if c == 's' and self.maze[(self.mouse_y+1)%10][self.mouse_x] !='*':
+
+                self.mouse_y=(self.mouse_y+1)%10
+                numbers_of_moves = numbers_of_moves+1
+                moves.append(c)
+            # goes left
+            if c == 'a'and self.maze[self.mouse_y][(self.mouse_x-1)%10] !='*':
+                self.mouse_x= (self.mouse_x - 1)%10
+                numbers_of_moves = numbers_of_moves + 1
+                moves.append(c)
+            # goes right
+            if c == 'd'and self.maze[self.mouse_y][(self.mouse_x+1)%10] !='*':
+                self.mouse_x=(self.mouse_x + 1)%10
+                numbers_of_moves = numbers_of_moves + 1
+                moves.append(c)
+            # goes up
+            if c == 'w'and self.maze[(self.mouse_y-1)%10][self.mouse_x] !='*':
+                self.mouse_y=(self.mouse_y - 1)%10
+                numbers_of_moves = numbers_of_moves + 1
+                moves.append(c)
 
 
-    if numbers_of_moves == 27:
-        print('you are really bad at this game')
-    # autosave every 3 moves
-    if numbers_of_moves % 3 == 0:
-        print('autosave')
-        maze[mouse_y][mouse_x] = 'v'
-        save(maze, mouse_x, mouse_y, 'autosave.txt')
-    # saves every thing
-    if c == 'save':
-        maze[mouse_y][mouse_x] = 'v'
-        file_name = input('save name')+'.txt' # read file name from keyboard
-        save(maze, mouse_x, mouse_y, file_name)
-    if c == 'load': # load a maze from save file
-        try:
-            file_name=input('load name')+'.txt' # read from file name from keyboard
-            mouse_x, mouse_y, maze = load(file_name)
-        except FileNotFoundError: # if file does not exist
-            print('file not found. try again')
-    if maze[mouse_y][mouse_x] == 'win': # win condition
-        print('win')
-        break
-    maze[mouse_y][mouse_x] = 'v'
-    print_maze(maze)
+            if numbers_of_moves == 27:
+                print('you are really bad at this game')
+            # autosave every 3 moves
+            if numbers_of_moves % 3 == 0:
+                print('autosave')
+                self.maze[self.mouse_y][self.mouse_x] = 'v'
+                save(self.maze, self.mouse_x, self.mouse_y, 'autosave.txt')
+            # saves every thing
+            if c == 'save':
+                self.maze[self.mouse_y][self.mouse_x] = 'v'
+                file_name = input('save name')+'.txt' # read file name from keyboard
+                save(self.maze, self.mouse_x, self.mouse_y, file_name)
+            if c == 'load': # load a maze from save file
+                try:
+                    file_name=input('load name')+'.txt' # read from file name from keyboard
+                    self.mouse_x, self.mouse_y, self.maze = load(file_name)
+                except FileNotFoundError: # if file does not exist
+                    print('file not found. try again')
+            if self.maze[self.mouse_y][self.mouse_x] == 'win': # win condition
+                print('win')
+                break
+            self.maze[self.mouse_y][self.mouse_x] = 'v'
+            self.print_maze(self.maze)
+
+    def print_maze(self, maze):
+        for row in maze:
+            print(row)
+
+MazeGame().start()
