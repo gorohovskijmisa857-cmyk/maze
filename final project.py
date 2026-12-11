@@ -97,9 +97,31 @@ class MazeGame:
                     print('file not found. try again')
             if self.maze[self.mouse_y][self.mouse_x] == 'win': # win condition
                 print('win')
+                self.finalreport(numbers_of_moves,moves)
+                print(moves)
                 break
             self.maze[self.mouse_y][self.mouse_x] = 'v'
             self.print_maze(self.maze)
+    def finalreport(self,numbers_of_moves,moves): # print statistic of moves in the end of a game
+        print(f'you took {numbers_of_moves} moves to finish this level ')
+        up=0
+        down=0
+        left=0
+        right=0
+        for move in moves:
+            if move == 'w':
+                up+=1
+            if move == 'a':
+                left+=1
+            if move == 'd':
+                right+=1
+            if move == 's':
+                down+=1
+        print(f'you took {up} moves up')
+        print(f'you took {down} moves down')
+        print(f'you took {left} moves left')
+        print(f'you took {right} moves right')
+
 
     def print_maze(self, maze):
         for row in maze:
