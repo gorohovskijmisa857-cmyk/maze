@@ -1,24 +1,6 @@
-def save(maze, x, y,filename):
-    # function of save.
-    # save our current location
-    with open(filename, 'w') as f:
-        f.write(str(x)) # write x to save file
-        f.write('\n')
-        f.write(str(y)) # write y to the save file
-        f.write('\n')
-        # write maze to the save file
-        for row in maze:
-            f.write(' '.join(row))
-            f.write('\n')
-def load(fname):
-    # load saved file
-    with open(fname, 'r') as f:
-        x=int(f.readline()) # read x coordinate
-        y=int(f.readline()) # read y coordinate
-        maze=[]
-        for row in f.readlines(): # read maze
-            maze.append(row.split())
-        return x,y,maze
+from load import load
+from save import save
+
 
 class MazeGame:
     def __init__(self):
@@ -126,5 +108,3 @@ class MazeGame:
     def print_maze(self, maze):
         for row in maze:
             print(row)
-
-MazeGame().start()
