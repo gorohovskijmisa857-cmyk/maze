@@ -5,7 +5,7 @@ def save(maze, x, y,filename):
     # save our current location
     with open(filename, 'w') as f:
         f.write(str(x)) # write x to save file
-        f.write('\n')
+        f.write('\n') # new line character
         f.write(str(y)) # write y to the save file
         f.write('\n')
         # write maze to the save file

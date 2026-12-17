@@ -39,7 +39,7 @@ class MazeGame:
             # goes down
             if c == 's' and self.maze[(self.mouse_y+1)%10][self.mouse_x] !='*':
 
-                self.mouse_y=(self.mouse_y+1)%10
+                self.mouse_y=(self.mouse_y+1)%10 # change player position
                 numbers_of_moves = numbers_of_moves+1
                 moves.append(c)
             # goes left
@@ -60,7 +60,7 @@ class MazeGame:
 
 
             if numbers_of_moves == 27:
-                print('you are really bad at this game')
+                print('you are really bad at this game') #debug message
             # autosave every 3 moves
             if numbers_of_moves % 3 == 0:
                 print('autosave')
