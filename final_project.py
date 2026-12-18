@@ -2,8 +2,8 @@ from load import load
 from save import save
 
 
-class MazeGame:
-    def __init__(self):
+class MazeGame: # oop
+    def __init__(self): # describe how to create MazeGame Objectcx
         # create maze
         self.maze = [
             ['.']*10,
@@ -32,6 +32,17 @@ class MazeGame:
     def start(self):
         numbers_of_moves =0
         moves = []
+        print("""
+press w to go up 
+press a to go left
+press s to go down
+press d to go right
+write save to save the game 
+write load to load the game 
+'*' - wall 
+win - get to the win to end the game
+'v' - player 
+        """)
         while True:
             self.maze[self.mouse_y][self.mouse_x] = '.' # clear player position
             c = input('Where do we go?')  # read a command from keyboard
